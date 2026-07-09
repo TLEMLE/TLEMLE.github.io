@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="太空反卫星无人战斗机——未来五十年技术迭代背景下的空天防御装备概念设计。" />
+  <title>太空反卫星无人战斗机｜未来五十年空天防御概念设计</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f4efe7;
+      --paper-deep: #e7dccd;
+      --ink: #2b261f;
+      --muted: #746b61;
+      --soft: #9b9084;
+      --line: rgba(43, 38, 31, .14);
+      --line-soft: rgba(43, 38, 31, .08);
+      --clay: #b85b3c;
+      --blue: #315f7d;
+      --white: #fffaf3;
+      --shadow: 0 24px 80px rgba(82, 61, 39, .14);
+      --radius: 28px;
+      --max: 1180px;
+      --serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+      --sans: "HarmonyOS Sans SC", "MiSans", "Alibaba PuHuiTi 3.0", "Source Han Sans SC", "Microsoft YaHei UI", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      line-height: 1.65;
+      background:
+        radial-gradient(circle at 86% 8%, rgba(184, 91, 60, .14), transparent 30rem),
+        radial-gradient(circle at 12% 2%, rgba(49, 95, 125, .10), transparent 28rem),
+        var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--clay);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+    .shell {
+      width: min(var(--max), calc(100% - 44px));
+      margin-inline: auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 239, 231, .82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .nav-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .brand small {
+      font: 800 12px/1 var(--mono);
+      letter-spacing: .12em;
+      color: var(--clay);
+      margin-right: 10px;
+    }
+
+    .links {
+      display: flex;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .links a:hover {
+      color: var(--ink);
+    }
+
+    .hero {
+      position: relative;
+      padding: 92px 0 82px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 720px;
+      height: 720px;
+      right: -280px;
+      top: -220px;
+      border: 1px solid rgba(184, 91, 60, .16);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: clamp(36px, 6vw, 74px);
+      align-items: center;
+    }
+
+    .kicker,
+    .section-label {
+      font: 800 12px/1 var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      text-wrap: balance;
+    }
+
+    h1 {
+      font-size: clamp(56px, 9vw, 116px);
+      line-height: .95;
+      margin-top: 22px;
+    }
+
+    h2 {
+      font-size: clamp(36px, 5.5vw, 70px);
+      line-height: 1.02;
+    }
+
+    .subtitle {
+      margin: 26px 0 0;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: clamp(18px, 2.1vw, 24px);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 38px;
+    }
+
+    .stat {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font: 500 30px/1 var(--serif);
+      letter-spacing: -.04em;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--soft);
+      font: 800 11px/1 var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: 12px;
+    }
+
+    .hero-image img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: calc(var(--radius) - 10px);
+    }
+
+    .caption {
+      position: absolute;
+      left: 26px;
+      bottom: 26px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 250, 243, .86);
+      color: var(--ink);
+      border: 1px solid rgba(43, 38, 31, .12);
+      font: 800 12px/1 var(--mono);
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-head {
+      max-width: 800px;
+      margin-bottom: 34px;
+    }
+
+    .section-label {
+      margin-bottom: 16px;
+    }
+
+    .section-copy {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 760px;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card,
+    .system,
+    .step,
+    .materials,
+    .finale-card {
+      background: rgba(255, 250, 243, .68);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .card {
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 26px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .card-head h3,
+    .system h3,
+    .step h3 {
+      margin: 0;
+      font-size: 23px;
+      letter-spacing: -.04em;
+    }
+
+    .card-head p,
+    .system p,
+    .step p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 26px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .row:last-child {
+      border-bottom: 0;
+    }
+
+    .row dt {
+      color: var(--muted);
+    }
+
+    .row dd {
+      margin: 0;
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .accent dd {
+      color: var(--clay);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.35fr .82fr .82fr;
+      gap: 16px;
+    }
+
+    .shot {
+      position: relative;
+      min-height: 230px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 0;
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .shot:first-child {
+      grid-row: span 2;
+      min-height: 476px;
+    }
+
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .shot:hover img {
+      transform: scale(1.025);
+    }
+
+    .shot span {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 250, 243, .88);
+      border: 1px solid rgba(43, 38, 31, .10);
+      text-align: left;
+      font-weight: 800;
+    }
+
+    .systems {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .system {
+      min-height: 210px;
+      padding: 24px;
+    }
+
+    .system small,
+    .step::before {
+      display: block;
+      color: var(--clay);
+      font: 800 12px/1 var(--mono);
+      letter-spacing: .12em;
+      margin-bottom: 42px;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--line);
+      counter-reset: step;
+    }
+
+    .step {
+      min-height: 160px;
+      padding: 24px;
+      border: 0;
+      border-radius: 0;
+      counter-increment: step;
+      background: rgba(255, 250, 243, .72);
+    }
+
+    .step::before {
+      content: counter(step, decimal-leading-zero);
+      margin-bottom: 28px;
+    }
+
+    .materials {
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--clay);
+      font: 800 12px/1.2 var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: rgba(184, 91, 60, .06);
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    td:first-child {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .finale {
+      padding: 50px 0 96px;
+      text-align: center;
+    }
+
+    .finale-card {
+      padding: clamp(36px, 7vw, 76px);
+      box-shadow: var(--shadow);
+    }
+
+    .finale p {
+      max-width: 720px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    footer {
+      padding: 30px 0 42px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--soft);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(43, 38, 31, .86);
+      backdrop-filter: blur(12px);
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox figure {
+      width: min(1120px, 100%);
+      margin: 0;
+    }
+
+    .lightbox img {
+      width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 18px;
+      background: var(--white);
+    }
+
+    .lightbox figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-top: 14px;
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .lightbox button {
+      border: 1px solid rgba(255, 255, 255, .25);
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, .12);
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media (max-width: 980px) {
+
+      .hero-grid,
+      .compare {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .shot:first-child {
+        grid-column: 1 / -1;
+        min-height: 390px;
+      }
+
+      .systems,
+      .process {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .shell {
+        width: min(var(--max), calc(100% - 28px));
+      }
+
+      .links {
+        display: none;
+      }
+
+      .hero {
+        padding: 58px 0 62px;
+      }
+
+      .stats,
+      .gallery,
+      .systems,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .shot,
+      .shot:first-child {
+        min-height: 250px;
+        grid-row: auto;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .materials {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 720px;
+      }
+
+      .lightbox figcaption {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="#top"><small>OSF-50</small>太空反卫星无人战斗机</a>
+      <nav class="links" aria-label="页面导航">
+        <a href="#overview">背景</a><a href="#gallery">渲染</a><a href="#systems">作战系统</a><a href="#process">迭代</a><a
+          href="#materials">工程</a><a href="design.html">设计说明</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="kicker">未来五十年技术迭代 · 空天一体化防御概念</div>
+          <h1>太空反卫星无人战斗机</h1>
+          <p class="subtitle">面向未来太空制信息权争夺的无人轨道作战平台，围绕在轨防御、卫星体系压制与智能自主巡航展开概念设计。</p>
+          <div class="stats" aria-label="作品关键数据">
+            <div class="stat"><strong>50年</strong><span>Horizon</span></div>
+            <div class="stat"><strong>3位一体</strong><span>Mission</span></div>
+            <div class="stat"><strong>无人化</strong><span>Control</span></div>
+            <div class="stat"><strong>在轨值守</strong><span>Orbit</span></div>
+          </div>
+        </div>
+        <div class="hero-image"><img src="./images/render_45角度.png" alt="太空反卫星无人战斗机45度渲染图" /><span
+            class="caption">轨道作战平台 · 45°
+            主展示视角</span></div>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-label">Strategic background</div>
+          <h2>太空疆域，正在成为未来国防的核心主场。</h2>
+          <p class="section-copy">未来五十年，卫星通信、太空侦察、轨道制导与一体化作战指挥将深度绑定。作品设想一种可逐步实现、可迭代升级、可长期在轨值守的无人太空战斗机，用于补充未来空天防御体系。</p>
+        </div>
+        <div class="compare">
+          <article class="card">
+            <div class="card-head">
+              <h3>未来威胁</h3>
+              <p>敌方全域卫星网络可支撑态势感知、远程精准打击与体系化指挥。</p>
+            </div>
+            <dl>
+              <div class="row">
+                <dt>关键领域</dt>
+                <dd>制信息权</dd>
+              </div>
+              <div class="row">
+                <dt>主要目标</dt>
+                <dd>卫星体系</dd>
+              </div>
+              <div class="row">
+                <dt>传统短板</dt>
+                <dd>响应慢 / 一次性</dd>
+              </div>
+              <div class="row">
+                <dt>需求趋势</dt>
+                <dd>常态化在轨防御</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="card accent">
+            <div class="card-head">
+              <h3>设计定位</h3>
+              <p>无人化、轨道化、可持续部署的太空防御平台，强调工程可行与阶段迭代。</p>
+            </div>
+            <dl>
+              <div class="row">
+                <dt>运行环境</dt>
+                <dd>真空 / 微重力 / 强辐射</dd>
+              </div>
+              <div class="row">
+                <dt>平台形态</dt>
+                <dd>无人轨道战斗机</dd>
+              </div>
+              <div class="row">
+                <dt>能力构成</dt>
+                <dd>软干扰 + 硬毁伤</dd>
+              </div>
+              <div class="row">
+                <dt>发展路径</dt>
+                <dd>试验 → 列装 → 组网</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-label">Renders</div>
+          <h2>主展示图与多角度渲染展示轨道作战平台。</h2>
+          <p class="section-copy">首图已替换为新的模型展示图，后续视角用于补充展示机体轮廓、任务载荷、推进布局与整体空天装备气质。点击图片可放大查看细节。</p>
+        </div>
+        <div class="gallery">
+          <button class="shot" data-src="./images/2f9cefbb24dc4bc07e59b480486d66c2.png" data-title="新模型主展示图"><img
+              src="./images/2f9cefbb24dc4bc07e59b480486d66c2.png"
+              alt="太空反卫星无人战斗机新模型主展示图" /><span>新模型主展示图</span></button>
+          <button class="shot" data-src="./images/render_正面.png" data-title="正面视角"><img src="./images/render_正面.png"
+              alt="正面视角" /><span>正面视角</span></button>
+          <button class="shot" data-src="./images/render_侧面.png" data-title="侧面视角"><img src="./images/render_侧面.png"
+              alt="侧面视角" /><span>侧面视角</span></button>
+          <button class="shot" data-src="./images/render_俯瞰.png" data-title="俯瞰视角"><img src="./images/render_俯瞰.png"
+              alt="俯瞰视角" /><span>俯瞰视角</span></button>
+          <button class="shot" data-src="./images/render_后侧.png" data-title="后侧细节"><img src="./images/render_后侧.png"
+              alt="后侧细节" /><span>后侧细节</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="systems">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-label">Mission systems</div>
+          <h2>三位一体作战系统，与无人自主控制协同。</h2>
+          <p class="section-copy">设计说明聚焦高层概念表达：通过定向能压制、动能拦截、电磁干扰与自主决策系统，构成面向未来太空防御的综合平台。</p>
+        </div>
+        <div class="systems">
+          <article class="system"><small>01</small>
+            <h3>高能激光压制</h3>
+            <p>利用太空真空环境下能量传输损耗低的特点，对卫星敏感部件实施定向压制。</p>
+          </article>
+          <article class="system"><small>02</small>
+            <h3>动能拦截模块</h3>
+            <p>依托轨道动力学、姿态微调与变轨推进，形成高速相对运动下的硬摧毁能力设想。</p>
+          </article>
+          <article class="system"><small>03</small>
+            <h3>电磁干扰系统</h3>
+            <p>通过多频段覆盖与智能频点压制，干扰敌方卫星星地数据链路。</p>
+          </article>
+          <article class="system"><small>04</small>
+            <h3>无人自主决策</h3>
+            <p>在轨AI负责巡航、识别、规避和任务管理，降低人员风险与生命保障成本。</p>
+          </article>
+          <article class="system"><small>05</small>
+            <h3>常态化在轨值守</h3>
+            <p>区别于一次性反卫星手段，强调可维护、可补给、可多次执行任务的平台化能力。</p>
+          </article>
+          <article class="system"><small>06</small>
+            <h3>集群组网扩展</h3>
+            <p>未来可多机协同，构建立体化太空安防网络，提升体系防御与战略制衡能力。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-label">50-year roadmap</div>
+          <h2>未来五十年，可分阶段迭代实现。</h2>
+          <p class="section-copy">本作品不依赖超前空想技术，而是将航天工程、定向能武器、电磁对抗和人工智能能力放入长期技术成熟化路径中。</p>
+        </div>
+        <div class="process">
+          <article class="step">
+            <h3>技术验证</h3>
+            <p>验证在轨部署、姿态控制、无人控制与能源管理等基础能力。</p>
+          </article>
+          <article class="step">
+            <h3>载荷小型化</h3>
+            <p>推进激光、电磁与探测载荷的轻量化、模块化和稳定化。</p>
+          </article>
+          <article class="step">
+            <h3>小批量试验</h3>
+            <p>开展无人平台在轨巡航、识别、规避和目标模拟验证。</p>
+          </article>
+          <article class="step">
+            <h3>体系接入</h3>
+            <p>接入空天侦察、通信与指挥网络，形成联合作战节点。</p>
+          </article>
+          <article class="step">
+            <h3>规模化部署</h3>
+            <p>通过多机协同提升覆盖范围、持续值守能力和快速响应能力。</p>
+          </article>
+          <article class="step">
+            <h3>常态化防御</h3>
+            <p>构建立体化太空安防网络，支撑未来制太空权建设。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="materials">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-label">Engineering basis</div>
+          <h2>工程基础强调可落地、可维护、可扩展。</h2>
+          <p class="section-copy">外形与材质表达服务于太空环境：真空、微重力、强辐射、微碎片冲击，以及无人化平台对成本与风险控制的需求。</p>
+        </div>
+        <div class="materials">
+          <table>
+            <thead>
+              <tr>
+                <th>模块</th>
+                <th>设计依据</th>
+                <th>作用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>复合航天材料</td>
+                <td>轻量化高强度结构</td>
+                <td>提升抗辐射、抗微碎片撞击与长期在轨耐久性</td>
+              </tr>
+              <tr>
+                <td>定向能载荷</td>
+                <td>高能激光与稳压聚能技术迭代</td>
+                <td>用于对卫星精密部件进行非接触式压制设想</td>
+              </tr>
+              <tr>
+                <td>动能载荷</td>
+                <td>轨道动力学与高精度变轨控制</td>
+                <td>用于高速相对运动下的硬摧毁任务设想</td>
+              </tr>
+              <tr>
+                <td>电磁对抗载荷</td>
+                <td>多频段覆盖与智能频点压制</td>
+                <td>干扰卫星星地传输与信息链路</td>
+              </tr>
+              <tr>
+                <td>AI无人控制</td>
+                <td>在轨自主识别、决策与避险算法</td>
+                <td>完成巡航、识别、任务规划与风险规避</td>
+              </tr>
+              <tr>
+                <td>集群组网能力</td>
+                <td>多平台协同与空天一体化指挥</td>
+                <td>形成持续值守、快速响应的太空防御网络</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale">
+      <div class="shell finale-card">
+        <h2>掌握制太空权，守护未来空天安全。</h2>
+        <p>这款无人太空作战平台以未来五十年技术迭代为背景，强调主动在轨防御、精准战略制衡与空天一体化体系建设，体现智能化、全域化的未来国防发展趋势。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">张蜀珺|李源洲|黄哲宇睿</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="渲染图预览">
+    <figure><img id="lightboxImage" src="" alt="" />
+      <figcaption><span id="lightboxText"></span><button type="button" id="closeLightbox">关闭</button></figcaption>
+    </figure>
+  </div>
+
+  <script>
+    const lightbox = document.querySelector('#lightbox');
+    const lightboxImage = document.querySelector('#lightboxImage');
+    const lightboxText = document.querySelector('#lightboxText');
+    const closeLightbox = document.querySelector('#closeLightbox');
+    document.querySelectorAll('.shot').forEach((button) => {
+      button.addEventListener('click', () => {
+        lightboxImage.src = button.dataset.src;
+        lightboxImage.alt = button.dataset.title;
+        lightboxText.textContent = button.dataset.title;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        closeLightbox.focus();
+      });
+    });
+    function closePreview() { lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); lightboxImage.src = ''; }
+    closeLightbox.addEventListener('click', closePreview);
+    lightbox.addEventListener('click', (event) => { if (event.target === lightbox) closePreview(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closePreview(); });
+  </script>
+</body>
+
+</html>
