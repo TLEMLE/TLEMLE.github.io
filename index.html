@@ -250,6 +250,38 @@
       max-width: 760px;
     }
 
+    .render-video {
+      margin: 0 0 18px;
+      padding: 12px;
+      overflow: hidden;
+      background: rgba(255, 250, 243, .72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .render-video video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border-radius: calc(var(--radius) - 10px);
+      background: #111;
+    }
+
+    .render-video figcaption {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .render-video strong {
+      color: var(--ink);
+    }
+
     .compare {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -601,7 +633,7 @@
     <div class="shell nav-inner">
       <a class="brand" href="#top"><small>OSF-50</small>太空反卫星无人战斗机</a>
       <nav class="links" aria-label="页面导航">
-        <a href="#overview">背景</a><a href="#gallery">渲染</a><a href="#systems">作战系统</a><a href="#process">迭代</a><a
+        <a href="#overview">背景</a><a href="#gallery">渲染</a><a href="#render-video">视频</a><a href="#systems">作战系统</a><a href="#process">迭代</a><a
           href="#materials">工程</a><a href="design.html">设计说明</a>
       </nav>
     </div>
@@ -694,6 +726,13 @@
           <h2>主展示图与多角度渲染展示轨道作战平台。</h2>
           <p class="section-copy">首图已替换为新的模型展示图，后续视角用于补充展示机体轮廓、任务载荷、推进布局与整体空天装备气质。点击图片可放大查看细节。</p>
         </div>
+        <figure class="render-video" id="render-video">
+          <video controls preload="metadata" poster="./images/render_45角度.png">
+            <source src="./渲染.mp4" type="video/mp4" />
+            您的浏览器不支持视频播放，请下载查看渲染视频。
+          </video>
+          <figcaption><strong>动态渲染视频</strong><span>展示机体姿态、轮廓与整体空天装备气质</span></figcaption>
+        </figure>
         <div class="gallery">
           <button class="shot" data-src="./images/2f9cefbb24dc4bc07e59b480486d66c2.png" data-title="新模型主展示图"><img
               src="./images/2f9cefbb24dc4bc07e59b480486d66c2.png"
