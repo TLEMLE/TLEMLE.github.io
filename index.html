@@ -20,7 +20,7 @@
       --blue: #315f7d;
       --white: #fffaf3;
       --shadow: 0 24px 80px rgba(82, 61, 39, .14);
-      --radius: 28px;
+      --radius: 24px;
       --max: 1180px;
       --serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
       --sans: "HarmonyOS Sans SC", "MiSans", "Alibaba PuHuiTi 3.0", "Source Han Sans SC", "Microsoft YaHei UI", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -32,10 +32,14 @@
     }
 
     html {
+      max-width: 100%;
+      overflow-x: hidden;
       scroll-behavior: smooth;
     }
 
     body {
+      max-width: 100%;
+      overflow-x: hidden;
       margin: 0;
       font-family: var(--sans);
       color: var(--ink);
@@ -83,6 +87,7 @@
     }
 
     .nav-inner {
+      position: relative;
       min-height: 64px;
       display: flex;
       align-items: center;
@@ -91,6 +96,7 @@
     }
 
     .brand {
+      min-width: 0;
       font-weight: 800;
       letter-spacing: -.02em;
     }
@@ -111,6 +117,21 @@
 
     .links a:hover {
       color: var(--ink);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 250, 243, .68);
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .hero {
@@ -137,6 +158,14 @@
       grid-template-columns: .95fr 1.05fr;
       gap: clamp(36px, 6vw, 74px);
       align-items: center;
+    }
+
+    .hero-grid > *,
+    .compare > *,
+    .gallery > *,
+    .systems > *,
+    .process > * {
+      min-width: 0;
     }
 
     .kicker,
@@ -358,11 +387,13 @@
       position: relative;
       min-height: 230px;
       border: 1px solid var(--line);
-      border-radius: 22px;
+      border-radius: 18px;
       overflow: hidden;
       padding: 0;
       background: var(--white);
       cursor: pointer;
+      appearance: none;
+      text-align: inherit;
     }
 
     .shot:first-child {
@@ -387,7 +418,7 @@
       right: 12px;
       bottom: 12px;
       padding: 10px 12px;
-      border-radius: 14px;
+      border-radius: 10px;
       background: rgba(255, 250, 243, .88);
       border: 1px solid rgba(43, 38, 31, .10);
       text-align: left;
@@ -528,7 +559,7 @@
       width: 100%;
       max-height: 78vh;
       object-fit: contain;
-      border-radius: 18px;
+      border-radius: 14px;
       background: var(--white);
     }
 
@@ -587,15 +618,110 @@
         width: min(var(--max), calc(100% - 28px));
       }
 
+      .brand {
+        font-size: 14px;
+        line-height: 1.25;
+      }
+
+      .brand small {
+        display: block;
+        margin: 0 0 4px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
       .links {
-        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: rgba(255, 250, 243, .96);
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+      }
+
+      .links.open {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .links a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        border-radius: 10px;
+        background: rgba(244, 239, 231, .7);
+        color: var(--ink);
       }
 
       .hero {
-        padding: 58px 0 62px;
+        padding: 46px 0 58px;
       }
 
-      .stats,
+      h1 {
+        font-size: clamp(42px, 14vw, 68px);
+      }
+
+      h2 {
+        font-size: clamp(32px, 9vw, 48px);
+      }
+
+      .subtitle,
+      .section-copy,
+      .finale p {
+        font-size: 16px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        margin-top: 28px;
+      }
+
+      .stat strong {
+        font-size: 26px;
+      }
+
+      .hero-image,
+      .render-video {
+        padding: 8px;
+        border-radius: 18px;
+      }
+
+      .hero-image img,
+      .render-video video {
+        border-radius: 10px;
+      }
+
+      .caption {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        width: fit-content;
+        max-width: calc(100% - 32px);
+        line-height: 1.35;
+      }
+
+      .render-video figcaption {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 13px;
+      }
+
       .gallery,
       .systems,
       .process {
@@ -604,25 +730,92 @@
 
       .shot,
       .shot:first-child {
-        min-height: 250px;
+        min-height: 220px;
+        aspect-ratio: 4 / 3;
         grid-row: auto;
       }
 
       section {
-        padding: 62px 0;
+        padding: 54px 0;
+      }
+
+      .card-head,
+      .system,
+      .step {
+        padding: 20px;
+      }
+
+      .row {
+        padding: 13px 20px;
+      }
+
+      .system,
+      .step {
+        min-height: 0;
+      }
+
+      .system small,
+      .step::before {
+        margin-bottom: 22px;
       }
 
       .materials {
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        box-shadow: inset -18px 0 24px -26px rgba(43, 38, 31, .55);
       }
 
       table {
-        min-width: 720px;
+        min-width: 640px;
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        padding: 12px 14px;
+      }
+
+      .lightbox {
+        padding: 14px;
+      }
+
+      .lightbox img {
+        max-height: 72vh;
       }
 
       .lightbox figcaption {
         align-items: flex-start;
         flex-direction: column;
+      }
+
+      .lightbox button {
+        min-height: 44px;
+        padding: 10px 18px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .shell {
+        width: min(var(--max), calc(100% - 22px));
+      }
+
+      .links,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .row dd {
+        text-align: left;
+      }
+
+      .shot,
+      .shot:first-child {
+        min-height: 190px;
       }
     }
   </style>
@@ -632,7 +825,8 @@
   <header class="nav">
     <div class="shell nav-inner">
       <a class="brand" href="#top"><small>OSF-50</small>太空反卫星无人战斗机</a>
-      <nav class="links" aria-label="页面导航">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="打开导航菜单">菜单</button>
+      <nav class="links" id="siteNav" aria-label="页面导航">
         <a href="#overview">背景</a><a href="#gallery">渲染</a><a href="#render-video">视频</a><a href="#systems">作战系统</a><a href="#process">迭代</a><a
           href="#materials">工程</a><a href="design.html">设计说明</a>
       </nav>
@@ -897,6 +1091,15 @@
     const lightboxImage = document.querySelector('#lightboxImage');
     const lightboxText = document.querySelector('#lightboxText');
     const closeLightbox = document.querySelector('#closeLightbox');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const siteNav = document.querySelector('#siteNav');
+    function setMenuOpen(isOpen) {
+      siteNav.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? '关闭导航菜单' : '打开导航菜单');
+    }
+    menuToggle.addEventListener('click', () => setMenuOpen(!siteNav.classList.contains('open')));
+    siteNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
     document.querySelectorAll('.shot').forEach((button) => {
       button.addEventListener('click', () => {
         lightboxImage.src = button.dataset.src;
@@ -910,7 +1113,7 @@
     function closePreview() { lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden', 'true'); lightboxImage.src = ''; }
     closeLightbox.addEventListener('click', closePreview);
     lightbox.addEventListener('click', (event) => { if (event.target === lightbox) closePreview(); });
-    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closePreview(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { closePreview(); setMenuOpen(false); } });
   </script>
 </body>
 
